@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Countdown</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #fff;
+    text-align: center;
+    padding-top: 50px;
+  }
+  .box {
+    border: 1px solid #444;
+    padding: 20px;
+    margin: 20px auto;
+    width: 300px;
+    border-radius: 10px;
+  }
+  h2 {
+    margin-bottom: 5px;
+  }
+  .time {
+    color: #aaa;
+    font-size: 12px;
+  }
+  .countdown {
+    font-size: 35px;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Countdown</h1>
+
+<h2>Reach by</h2>
+<div class="box">
+  <h2>22:45 Dubai</h2>
+  <div class="time">04:15 India</div>
+  <div class="countdown" id="c2">--:--:--</div>
+</div>
+
+<h2>Departure</h2>
+<div class="box">
+  <h2>02:45 Dubai</h2>
+  <div class="time">04:15 India</div>
+  <div class="countdown" id="c1">--:--:--</div>
+</div>
+
+<script>
+function getNextDubaiTimeUTC(hours, minutes) {
+  const now = new Date();
+
+  // Build target in UTC (Dubai = UTC+4)
+  let targetUTC = new Date(Date.UTC(
+    now.getUTCFullYear(),
+    now.getUTCMonth(),
+    now.getUTCDate(),
+    hours - 4,
+    minutes,
+    0
+  ));
+
+  // If already passed, move to next day
+  if (targetUTC <= now) {
+    targetUTC.setUTCDate(targetUTC.getUTCDate() + 1);
+  }
+
+  return targetUTC;
+}
+
+const t1 = getNextDubaiTimeUTC(2, 45);
+const t2 = getNextDubaiTimeUTC(22, 45);
+
+function updateCountdown(target, elementId) {
+  const diff = target.getTime() - Date.now();
+
+  if (diff <= 0) {
+    document.getElementById(elementId).innerText = "Time reached!";
+    return;
+  }
+
+  const h = Math.floor(diff / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById(elementId).innerText =
+    `${h}h ${m}m ${s}s`;
+}
+
+setInterval(() => {
+  updateCountdown(t1, "c1");
+  updateCountdown(t2, "c2");
+}, 1000);
+</script>
+
+</body>
+</html>
